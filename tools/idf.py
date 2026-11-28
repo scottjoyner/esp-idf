@@ -769,6 +769,9 @@ def expand_file_arguments(argv: List[Any]) -> List[Any]:
                     file_stack_str = ' -> '.join(['@' + f for f in file_stack + [file_name]])
                     raise FatalError(f"File '{rel_path}' (expansion of {file_stack_str}) could not be opened. "
                                      'Please ensure the file exists and you have the necessary permissions to read it.')
+                finally:
+                    # the file is no longer being expanded; a later argument is allowed to reference it again
+                    visited.remove(rel_path)
         return expanded_args
 
     argv = expand_args(argv, os.getcwd(), [])
