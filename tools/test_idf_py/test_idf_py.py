@@ -377,6 +377,17 @@ class TestFileArgumentExpansion(TestCase):
         except subprocess.CalledProcessError as e:
             self.fail(f'Process should have exited normally, but it exited with a return code of {e.returncode}')
 
+    def test_repeated_file_argument(self):
+        """Test that the same @filename can be used more than once"""
+        self.assertEqual(
+            ['--version', 'DAAA', 'DBBB', 'DAAA', 'DBBB'],
+            idf.expand_file_arguments([
+                '--version',
+                '@file_args_expansion_inputs/args_a',
+                '@file_args_expansion_inputs/args_a',
+            ]),
+        )
+
     def test_recursive_expansion(self):
         """Test recursive expansion of @filename arguments"""
         try:
